@@ -12,21 +12,22 @@ interface USGSService {
         @Query("starttime") startTime: String,
         @Query("endtime") endTime: String,
 
-        // Türkiye için geniş bbox
+        // merkez + yarıçap (km)
         @Query("minlatitude") minLat: Double = 34.0,
         @Query("maxlatitude") maxLat: Double = 43.5,
         @Query("minlongitude") minLon: Double = 24.0,
         @Query("maxlongitude") maxLon: Double = 47.0,
 
-        // TÜM magnitüdleri dahil et
-        @Query("minmagnitude") minMag: Double = 0.0,
 
-        // sıralama + yeterli sayıda kayıt
+        // isteğe bağlı server-side daraltma (payload küçülür)
+        @Query("minmagnitude") minMag: Int? = 5,
+
+        // sıralama + kayıt sayısı
         @Query("orderby") orderBy: String = "time",
         @Query("limit") limit: Int = 5000,
 
         // sadece deprem olayları
-        @Query("eventtype") eventType: String = "earthquake"
+        // @Query("eventtype") eventType: String = "earthquake"
     ): USGSResponseDto
 
 
@@ -38,19 +39,20 @@ interface USGSService {
         @Query("endtime") endTime: String,
 
         // merkez + yarıçap (km)
-        @Query("latitude") latitude: Double,
-        @Query("longitude") longitude: Double,
-        @Query("maxradiuskm") radiusKm: Int,
+        @Query("minlatitude") minLat: Double = 34.0,
+        @Query("maxlatitude") maxLat: Double = 43.5,
+        @Query("minlongitude") minLon: Double = 24.0,
+        @Query("maxlongitude") maxLon: Double = 47.0,
+
 
         // isteğe bağlı server-side daraltma (payload küçülür)
-        @Query("minmagnitude") minMag: Double? = null,
-        @Query("maxmagnitude") maxMag: Double? = null,
+        @Query("minmagnitude") minMag: Int? = 5,
 
         // sıralama + kayıt sayısı
         @Query("orderby") orderBy: String = "time",
         @Query("limit") limit: Int = 5000,
 
         // sadece deprem olayları
-        @Query("eventtype") eventType: String = "earthquake"
+       // @Query("eventtype") eventType: String = "earthquake"
     ): USGSResponseDto
 }

@@ -42,8 +42,8 @@ class EarthquakeRepository(
 
         // TEK ağ çağrısı
         val dto = service.getEarthquakesTR(
-            startTime = start,
-            endTime = end
+            startTime = "2025-05-29T00:00:00Z",
+            endTime = "2025-12-29T23:59:59Z"
         )
 
         val all = dto.features
@@ -86,18 +86,13 @@ class EarthquakeRepository(
         val serverMax = ranges.maxOfOrNull { it.second } ?: 10.0
 
         val dto = service.getEarthquakesCircle(
-            startTime = start,
-            endTime = end,
-            latitude = lat,
-            longitude = lon,
-            radiusKm = radiusKm,
-            minMag = serverMin,
-            maxMag = serverMax
+            startTime = "2025-07-29T00:00:00Z",
+            endTime = "2025-12-29T23:59:59Z"
         )
 
         val all = dto.features
             .map { it.toDomain() }
-            .filter { it.latitude != null && it.longitude != null }
+            //.filter { it.latitude != null && it.longitude != null }
 
         // kesin filtre (çoklu aralıkları cihazda uygula)
         val filtered = if (ranges.isEmpty()) all else {
